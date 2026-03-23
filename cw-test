@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BATS_FILE="$(dirname "$0")/cw.bats"
+
+if ! command -v bats >/dev/null 2>&1; then
+  echo "bats-core not found. Installing via Homebrew..."
+  brew install bats-core
+fi
+
+echo "Running cw test suite..."
+bats --tap "$BATS_FILE"
